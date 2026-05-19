@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Safety Tips - Phishing Detector</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('/static/bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: white;
+        }
+        .overlay {
+            background: rgba(0,0,0,0.75);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(22,33,62,0.90);
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .navbar-brand {
+            color: #e94560;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+        .navbar-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .navbar-links a:hover { color: white; }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .page-header h1 {
+            font-size: 32px;
+            color: #e94560;
+            margin-bottom: 8px;
+        }
+        .page-header p { color: #aaa; }
+        .tip-card {
+            background: rgba(22,33,62,0.85);
+            border: 1px solid rgba(233,69,96,0.3);
+            border-left: 4px solid #e94560;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 15px;
+        }
+        .tip-card h3 {
+            color: #e94560;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .tip-card p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .alert-danger {
+            background: rgba(233,69,96,0.15);
+            border: 1px solid #e94560;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 15px;
+        }
+        .alert-danger h3 { color: #e94560; margin-bottom: 10px; }
+        .alert-danger p { color: #e94560; margin: 5px 0; font-size: 14px; }
+        .alert-success {
+            background: rgba(63,185,80,0.15);
+            border: 1px solid #3fb950;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 15px;
+        }
+        .alert-success h3 { color: #3fb950; margin-bottom: 10px; }
+        .alert-success p { color: #3fb950; margin: 5px 0; font-size: 14px; }
+        .btn-primary {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="overlay">
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">🛡️ Phishing Detector</a>
+        <ul class="navbar-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/tips">Safety Tips</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/help">Help</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>🔐 Safety Tips</h1>
+            <p>Learn how to protect yourself from phishing attacks</p>
+        </div>
+
+        <div class="tip-card">
+            <h3>🔍 Tip 1 — Always Check the URL</h3>
+            <p>Before clicking any link check if the URL looks correct.
+            Phishing sites use fake URLs like "paypa1.com"
+            instead of "paypal.com"</p>
+        </div>
+
+        <div class="tip-card">
+            <h3>🔒 Tip 2 — Look for HTTPS</h3>
+            <p>Always check if the website has HTTPS and a lock icon
+            in the browser. HTTP websites are not secure!</p>
+        </div>
+
+        <div class="tip-card">
+            <h3>📧 Tip 3 — Be Careful with Emails</h3>
+            <p>Never click links in emails from unknown senders.
+            Banks and companies never ask for passwords via email!</p>
+        </div>
+
+        <div class="tip-card">
+            <h3>🚫 Tip 4 — Avoid Suspicious Words</h3>
+            <p>URLs with words like login, verify, update, secure,
+            bank are often phishing sites. Always double check!</p>
+        </div>
+
+        <div class="tip-card">
+            <h3>📱 Tip 5 — Use Two Factor Authentication</h3>
+            <p>Always enable 2FA on your accounts. Even if someone
+            gets your password they cannot login without your phone!</p>
+        </div>
+
+        <div class="alert-danger">
+            <h3>⚠️ Warning Signs of Phishing</h3>
+            <p>❌ URL has IP address like 192.168.1.1</p>
+            <p>❌ URL is very long and confusing</p>
+            <p>❌ Website asks for personal info urgently</p>
+            <p>❌ Too many popups and redirects</p>
+            <p>❌ Poor grammar and spelling errors</p>
+        </div>
+
+        <div class="alert-success">
+            <h3>✅ Signs of a Safe Website</h3>
+            <p>✔️ URL starts with https://</p>
+            <p>✔️ Lock icon in browser address bar</p>
+            <p>✔️ Short and clean URL</p>
+            <p>✔️ No suspicious words in URL</p>
+            <p>✔️ Matches official company name</p>
+        </div>
+
+        <div style="text-align:center; margin-top:20px;">
+            <a href="/" class="btn-primary">🏠 Go to Home</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

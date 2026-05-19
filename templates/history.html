@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History - Phishing Detector</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial,sans-serif;
+            background-image:url('/static/bg.jpg');
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+            background-attachment:fixed;
+            min-height:100vh;
+            color:white;
+        }
+
+        .overlay{
+            background:rgba(0,0,0,0.75);
+            min-height:100vh;
+            padding:20px;
+        }
+
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:15px 30px;
+            background:rgba(22,33,62,0.90);
+            border-radius:10px;
+            margin-bottom:30px;
+        }
+
+        .navbar-brand{
+            color:#e94560;
+            font-size:20px;
+            font-weight:bold;
+            text-decoration:none;
+        }
+
+        .navbar-links{
+            display:flex;
+            gap:20px;
+            list-style:none;
+        }
+
+        .navbar-links a{
+            color:#aaa;
+            text-decoration:none;
+            font-size:14px;
+        }
+
+        .navbar-links a:hover{
+            color:white;
+        }
+
+        .container{
+            max-width:900px;
+            margin:0 auto;
+        }
+
+        .page-header{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .page-header h1{
+            font-size:32px;
+            color:#e94560;
+            margin-bottom:8px;
+        }
+
+        .page-header p{
+            color:#aaa;
+        }
+
+        .stats-grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:15px;
+            margin-bottom:25px;
+        }
+
+        .stat-card{
+            background:rgba(22,33,62,0.85);
+            border:1px solid rgba(233,69,96,0.3);
+            border-radius:12px;
+            padding:20px;
+            text-align:center;
+        }
+
+        .stat-number{
+            font-size:36px;
+            font-weight:bold;
+            color:#e94560;
+        }
+
+        .stat-label{
+            color:#aaa;
+            font-size:13px;
+            margin-top:5px;
+        }
+
+        .card{
+            background:rgba(22,33,62,0.85);
+            border:1px solid rgba(233,69,96,0.3);
+            border-radius:12px;
+            padding:25px;
+            margin-bottom:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:rgba(233,69,96,0.3);
+            padding:12px;
+            text-align:left;
+            font-size:13px;
+            color:white;
+            border-bottom:1px solid rgba(255,255,255,0.1);
+        }
+
+        td{
+            padding:12px;
+            font-size:13px;
+            border-bottom:1px solid rgba(255,255,255,0.05);
+            color:#aaa;
+            word-break:break-all;
+        }
+
+        tr:hover{
+            background:rgba(255,255,255,0.05);
+        }
+
+        .safe{
+            color:#3fb950;
+            font-weight:bold;
+        }
+
+        .danger{
+            color:#e94560;
+            font-weight:bold;
+        }
+
+        .btn-primary{
+            background:#e94560;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:8px;
+            text-decoration:none;
+            display:inline-block;
+            margin-right:10px;
+        }
+
+        .btn-secondary{
+            background:rgba(22,33,62,0.85);
+            color:white;
+            border:1px solid rgba(255,255,255,0.2);
+            padding:12px 25px;
+            border-radius:8px;
+            text-decoration:none;
+            display:inline-block;
+        }
+
+        /* RIGHT CLICK MENU */
+
+        #context-menu{
+            position:absolute;
+            background:#16213e;
+            border:1px solid rgba(255,255,255,0.2);
+            border-radius:8px;
+            padding:8px 0;
+            display:none;
+            min-width:140px;
+            z-index:9999;
+            box-shadow:0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        #delete-option{
+            padding:10px 15px;
+            cursor:pointer;
+            color:white;
+            font-size:14px;
+        }
+
+        #delete-option:hover{
+            background:#e94560;
+        }
+
+        .url-cell{
+            cursor:pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <nav class="navbar">
+
+        <a href="/" class="navbar-brand">
+            🛡️ Phishing Detector
+        </a>
+
+        <ul class="navbar-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/tips">Safety Tips</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/help">Help</a></li>
+        </ul>
+
+    </nav>
+
+    <div class="container">
+
+        <div class="page-header">
+            <h1>📋 Check History</h1>
+            <p>All URLs you have checked so far</p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-number">
+                    {{ total_checked }}
+                </div>
+
+                <div class="stat-label">
+                    Total Checked
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-number" style="color:#3fb950;">
+                    {{ safe_urls }}
+                </div>
+
+                <div class="stat-label">
+                    Safe URLs
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-number" style="color:#e94560;">
+                    {{ phishing_urls }}
+                </div>
+
+                <div class="stat-label">
+                    Phishing URLs
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            {% if history %}
+
+            <table>
+
+                <tr>
+                    <th>#</th>
+                    <th>URL</th>
+                    <th>Result</th>
+                    <th>Score</th>
+                    <th>Date</th>
+                </tr>
+
+                {% for item in history %}
+
+                <tr data-id="{{ item._id }}">
+
+                    <td>{{ loop.index }}</td>
+
+                    <td class="url-cell">
+                        {{ item.url }}
+                    </td>
+
+                    <td class="{{ item.status }}">
+                        {{ item.result }}
+                    </td>
+
+                    <td>{{ item.score }}</td>
+
+                    <td>{{ item.date }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+            {% else %}
+
+            <p style="color:#aaa; text-align:center; padding:30px;">
+                😕 No history yet! Go check some URLs first!
+            </p>
+
+            {% endif %}
+
+        </div>
+
+        <div style="text-align:center;">
+
+            <a href="/" class="btn-primary">
+                🏠 Go to Home
+            </a>
+
+            <a href="/clear" class="btn-secondary">
+                🗑️ Clear History
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- RIGHT CLICK MENU -->
+
+<div id="context-menu">
+
+    <div id="delete-option">
+        🗑️ Delete
+    </div>
+
+</div>
+
+<script>
+
+let selectedId = null;
+
+document.querySelectorAll(".url-cell").forEach(cell => {
+
+    cell.addEventListener("contextmenu", function(e){
+
+        e.preventDefault();
+
+        const row = this.parentElement;
+
+        selectedId = row.getAttribute("data-id");
+
+        const menu = document.getElementById("context-menu");
+
+        menu.style.display = "block";
+
+        menu.style.left = e.pageX + "px";
+
+        menu.style.top = e.pageY + "px";
+
+    });
+
+});
+
+document.addEventListener("click", function(){
+
+    document.getElementById("context-menu").style.display = "none";
+
+});
+
+document.getElementById("delete-option").addEventListener("click", function(){
+
+    if(selectedId){
+
+        if(confirm("Delete this URL from history?")){
+
+            window.location.href = "/delete/" + selectedId;
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

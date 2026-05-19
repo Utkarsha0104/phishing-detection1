@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Detection</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('/static/bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: white;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(22, 33, 62, 0.90);
+            border-bottom: 1px solid rgba(233,69,96,0.3);
+        }
+        .navbar-brand {
+            color: #e94560;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        .navbar-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .navbar-links a:hover { color: white; }
+        .content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 60px);
+            padding: 20px;
+        }
+        .box {
+            background: rgba(10, 10, 30, 0.75);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            backdrop-filter: blur(3px);
+            border: 1px solid rgba(233, 69, 96, 0.5);
+        }
+        h1 {
+            color: #e94560;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        p { color: #aaa; margin-bottom: 20px; }
+        input[type="text"] {
+            width: 80%;
+            padding: 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            margin: 20px 0;
+            background: white;
+            color: #333;
+        }
+        button {
+            padding: 15px 40px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+        }
+        button:hover { background: #c73652; }
+        .links {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .links a {
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">🛡️ Phishing Detector</a>
+        <ul class="navbar-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/tips">Safety Tips</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/help">Help</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="content">
+        <div class="box">
+            <h1>🛡️ Phishing URL Detector</h1>
+            <p>Enter a website URL to check if it is safe or phishing</p>
+            <form action="/check" method="POST">
+                <input type="text" name="url"
+                       placeholder="Enter URL like: https://example.com"
+                       required/>
+                <br>
+                <button type="submit">🔍 Check Now</button>
+            </form>
+
+            <div class="links">
+                <a href="/about" style="color:#e94560;">
+                    ℹ️ About
+                </a>
+                <a href="/tips" style="color:#2ecc71;">
+                    🔐 Safety Tips
+                </a>
+                <a href="/history" style="color:#aaa;">
+                    📋 History
+                </a>
+                <a href="/contact" style="color:#0077b5;">
+                    📬 Contact
+                </a>
+                <a href="/help" style="color:#f39c12;">
+                    ❓ Help
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

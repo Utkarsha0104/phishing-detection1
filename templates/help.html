@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Help - Phishing Detector</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('/static/bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: white;
+        }
+        .overlay {
+            background: rgba(0,0,0,0.75);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(22,33,62,0.90);
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .navbar-brand {
+            color: #e94560;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+        .navbar-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .navbar-links a:hover { color: white; }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .page-header h1 {
+            font-size: 32px;
+            color: #e94560;
+            margin-bottom: 8px;
+        }
+        .page-header p { color: #aaa; }
+        .card {
+            background: rgba(22,33,62,0.85);
+            border: 1px solid rgba(233,69,96,0.3);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .card-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #e94560;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .step-card {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .step-num {
+            background: #e94560;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            min-width: 32px;
+        }
+        .step-content h3 {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .step-content p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .faq-card {
+            background: rgba(15,52,96,0.4);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+        .faq-card h3 {
+            color: #3fb950;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .faq-card p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .example-box {
+            background: rgba(15,52,96,0.4);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+        .btn-primary {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        .btn-secondary {
+            background: rgba(22,33,62,0.85);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="overlay">
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">🛡️ Phishing Detector</a>
+        <ul class="navbar-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/tips">Safety Tips</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/help">Help</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>❓ Help Page</h1>
+            <p>Learn how to use the Phishing URL Detector</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📖 How to Use</div>
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h3>Open Home Page</h3>
+                    <p>Go to home page. You will see a URL input box and Check Now button.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h3>Enter a URL</h3>
+                    <p>Type or paste any URL. Example: https://google.com</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h3>Click Check Now</h3>
+                    <p>Click the Check Now button. System will analyze the URL.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h3>See the Result</h3>
+                    <p>Result page will show SAFE ✅ or PHISHING ⚠️ with risk score.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">5</div>
+                <div class="step-content">
+                    <h3>Check History</h3>
+                    <p>Visit History page to see all URLs checked before.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🔍 URL Examples</div>
+            <div class="example-box">
+                <p style="color:#3fb950; margin-bottom:8px;">
+                    ✅ Safe URLs:
+                </p>
+                <p style="color:#aaa;">https://google.com</p>
+                <p style="color:#aaa;">https://youtube.com</p>
+                <p style="color:#aaa;">https://github.com</p>
+            </div>
+            <div class="example-box">
+                <p style="color:#e94560; margin-bottom:8px;">
+                    ⚠️ Phishing URLs:
+                </p>
+                <p style="color:#aaa;">http://login.bank.verify.com</p>
+                <p style="color:#aaa;">http://192.168.1.1/secure</p>
+                <p style="color:#aaa;">http://paypa1.account.update.com</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">💬 FAQ</div>
+            <div class="faq-card">
+                <h3>Q: What is phishing?</h3>
+                <p>Phishing is when someone creates a fake website to steal your personal information like passwords and bank details.</p>
+            </div>
+            <div class="faq-card">
+                <h3>Q: How does this tool work?</h3>
+                <p>It checks URL features like IP address, HTTPS, suspicious words and calculates a risk score.</p>
+            </div>
+            <div class="faq-card">
+                <h3>Q: What is risk score?</h3>
+                <p>Risk score shows how dangerous a URL is. Score 0-4 means SAFE. Score 5+ means PHISHING!</p>
+            </div>
+            <div class="faq-card">
+                <h3>Q: Is my data saved?</h3>
+                <p>Yes! All checked URLs are permanently saved in MongoDB database with date and time.</p>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:20px;">
+            <a href="/" class="btn-primary">🏠 Go to Home</a>
+            <a href="/tips" class="btn-secondary">🔐 Safety Tips</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
